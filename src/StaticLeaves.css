@@ -1,0 +1,35 @@
+.static-leaf {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  color: var(--primary);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.static-leaf.top-left {
+  top: -20px;
+  left: -20px;
+  transform: rotate(-45deg);
+}
+
+.static-leaf.top-right {
+  top: -20px;
+  right: -20px;
+  transform: scaleX(-1) rotate(-45deg);
+}
+
+.static-leaf.bottom-left {
+  bottom: -20px;
+  left: -20px;
+  transform: rotate(45deg);
+  width: 60px;
+  height: 60px;
+}
+
+/* Ensure container has relative position */
+.container {
+  position: relative;
+  overflow: hidden; /* Clip the leaves so they don't stick out awkwardly */
+}

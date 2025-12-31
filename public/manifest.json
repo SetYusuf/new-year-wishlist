@@ -1,0 +1,27 @@
+{
+  "name": "Wishlist App",
+  "short_name": "Wishlist",
+  "description": "A wishlist application to track your wishes and goals",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2A9D8F",
+  "theme_color": "#2A9D8F",
+  "icons": [
+    {
+      "src": "/logo-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+.falling-leaves-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Let clicks pass through */
+  z-index: -1; /* Behind content */
+  overflow: hidden;
+}
+
+.leaf {
+  position: absolute;
+  top: -50px; /* Start above screen */
+  width: 30px;
+  height: 30px;
+  color: var(--primary); /* Use our Mint Green */
+  opacity: 0.4;
+  animation-name: fall, sway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+
+@keyframes fall {
+  0% {
+    top: -50px;
+  }
+  100% {
+    top: 110vh; /* Fall past bottom */
+  }
+}
+
+@keyframes sway {
+  0% {
+    transform: translateX(-20px) rotate(0deg);
+  }
+  100% {
+    transform: translateX(20px) rotate(45deg);
+  }
+}

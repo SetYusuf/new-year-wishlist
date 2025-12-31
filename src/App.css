@@ -1,0 +1,430 @@
+:root {
+  --primary: #2A9D8F; /* Warm Deep Mint / Persian Green */
+  --secondary: #264653; /* Dark Charcoal Blue */
+  --bg-color: #F4F4F0; /* Warm Light Gray / Isabelline */
+  --text-color: #444444; /* Softer Dark Gray */
+  --card-bg: #FFFFFF;
+  --completed: #A0A0A0;
+  --day-hover: #E0F2F1; /* Very light soft mint */
+  --selected-day: #2A9D8F;
+  --selected-text: #FFFFFF;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: flex-start;
+  justify-content: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Segoe UI', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  padding-top: 2rem;
+}
+
+#root {
+  width: 100%;
+  max-width: 800px;
+  padding: 0 1rem;
+}
+
+.container {
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border: 1px solid rgba(0,0,0,0.02);
+}
+
+/* Header & Navigation */
+.app-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+h1 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.view-toggle {
+  display: flex;
+  background: #f0f2f5;
+  padding: 5px;
+  border-radius: 14px;
+  gap: 5px;
+}
+
+.toggle-btn {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.toggle-btn.active {
+  background: white;
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.toggle-btn:hover:not(.active) {
+  color: var(--primary);
+  background: rgba(255,255,255,0.5);
+}
+
+.calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  background: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  border: 1px solid #eee;
+}
+
+.calendar-controls button {
+  padding: 0.6rem 1.2rem;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.calendar-controls button:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.date-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--secondary);
+}
+
+.year-input {
+  width: 80px;
+  padding: 0.2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  text-align: center;
+  font-family: inherit;
+}
+
+.year-input:focus {
+  outline: none;
+  border-bottom: 2px solid var(--primary);
+}
+
+/* Wish Section */
+.wish-section {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 2rem;
+}
+
+.wish-section h2 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  color: var(--secondary);
+  text-align: center;
+  font-weight: 600;
+}
+
+.input-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 2rem;
+  background: #fff;
+  padding: 4px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  border: 1px solid #eee;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 1rem 1.2rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: transparent;
+  color: var(--text-color);
+}
+
+input[type="text"]::placeholder {
+  color: #999;
+}
+
+input[type="text"]:focus {
+  outline: none;
+}
+
+button[type="submit"] {
+  padding: 0.8rem 1.8rem;
+  border-radius: 10px;
+  border: none;
+  background-color: var(--primary);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 10px rgba(42, 157, 143, 0.3);
+}
+
+button[type="submit"]:hover {
+  background-color: var(--secondary);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(38, 70, 83, 0.2);
+}
+
+/* Wish List Items */
+.wish-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wish-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.wish-item:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.wish-item.completed {
+  background: #fcfcfc;
+  border-color: transparent;
+  opacity: 0.8;
+}
+
+.wish-content {
+  flex: 1;
+  margin-left: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wish-text {
+  font-size: 1.05rem;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.wish-date-badge {
+  background-color: var(--day-hover);
+  color: var(--primary);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.completed .wish-text {
+  text-decoration: line-through;
+  color: var(--completed);
+}
+
+.delete-btn {
+  background: transparent;
+  color: #ff6b6b;
+  padding: 0.5rem;
+  border: none;
+  font-size: 1.2rem;
+  margin-left: 0.5rem;
+  cursor: pointer;
+  border-radius: 8px;
+  opacity: 0.6;
+  transition: all 0.2s;
+}
+
+.delete-btn:hover {
+  background: #fff0f0;
+  opacity: 1;
+}
+
+.stats {
+  margin-top: 2rem;
+  color: #888;
+  font-size: 0.95rem;
+  text-align: right;
+  font-weight: 500;
+}
+
+.empty-message {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 3rem;
+  background: #fcfcfc;
+  border-radius: 16px;
+  border: 2px dashed #eee;
+}
+
+/* Custom Checkbox */
+.checkbox-container {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  width: 26px;
+  height: 26px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  display: block;
+  height: 26px;
+  width: 26px;
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+  border: 1px solid transparent;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+  background-color: #e6e6e6;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+  background-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(42, 157, 143, 0.4);
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.checkbox-container .checkmark:after {
+  left: 10px;
+  top: 6px;
+  width: 6px;
+  height: 11px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  margin-top: 3rem;
+  padding: 2rem 0;
+  background-color: #f9f9f9;
+  border-top: 1px solid #eaeaea;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+  color: var(--secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.divider {
+  color: #ccc;
+  font-weight: normal;
+  user-select: none;
+}
+
+.copyright {
+  color: #666;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .footer {
+    padding: 1.5rem 0;
+  }
+  
+  .footer-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  
+  .divider {
+    display: none;
+  }
+}
+
